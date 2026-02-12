@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para ti 💌</title>
+<style>
+  body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(#0d0d0d,#1a001a,#330033);
+    font-family:'Georgia',serif;
+    overflow:hidden;
+  }
+
+  /* Pétalos */
+  .petal{
+    position:fixed;
+    top:-10vh;
+    width:20px;
+    height:20px;
+    background:pink;
+    border-radius:50%;
+    filter:blur(1px);
+    opacity:0.8;
+    animation:fall 6s linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0);}
+    100%{transform:translateY(110vh) translateX(40px);}
+  }
+
+  /* Pergamino */
+  .scroll{
+    width:80%;
+    max-width:700px;
+    margin:80px auto;
+    padding:60px 40px;
+    background:#fffaf0;
+    border:4px solid #d4b483;
+    border-radius:10px;
+    box-shadow:0 0 40px rgba(255,200,120,0.5);
+    position:relative;
+    animation:fadeIn 2s ease;
+  }
+
+  @keyframes fadeIn{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+  }
+
+  /* Brillo dorado */
+  .scroll:before{
+    content:"";
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,215,0,0.2), rgba(255,255,255,0.2));
+    z-index:-1;
+    filter:blur(20px);
+    animation:shine 6s infinite linear;
+  }
+
+  @keyframes shine{
+    0%{transform:translateX(-100%);}
+    100%{transform:translateX(100%);}
+  }
+
+  /* Título */
+  h1{
+    text-align:center;
+    font-size:3rem;
+    margin:0 0 20px;
+    color:#8a003b;
+    text-shadow:0 0 10px rgba(255,0,80,0.8);
+  }
+
+  /* Texto máquina de escribir */
+  .text{
+    font-size:1.3rem;
+    line-height:1.7;
+    white-space:pre-line;
+    overflow:hidden;
+    border-right:3px solid #8a003b;
+    width:0;
+    animation:typing 8s steps(200, end) forwards, blink 0.7s infinite;
+  }
+
+  @keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+  }
+
+  @keyframes blink{
+    0%{border-color:transparent;}
+    50%{border-color:#8a003b;}
+    100%{border-color:transparent;}
+  }
+
+  /* Botón final */
+  #volver{
+    margin:40px auto 0;
+    display:block;
+    padding:15px 30px;
+    font-size:1.4rem;
+    border:none;
+    border-radius:20px;
+    background:#ff1b8d;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff4fa3;
+    transition:0.3s;
+  }
+  #volver:hover{
+    transform:scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<!-- Pétalos generados automáticamente -->
+<script>
+for(let i=0;i<25;i++){
+  const p=document.createElement("div");
+  p.classList.add("petal");
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(5+Math.random()*4)+"s";
+  p.style.opacity=0.6+Math.random()*0.4;
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="scroll">
+  <h1>💖 Para Ti 💖</h1>
+
+  <div class="text">
+Quería escribir algo especial…
+
+A veces las palabras no alcanzan para expresar lo que siento,
+pero aun así quise intentarlo.
+
+Gracias por existir.
+Gracias por tu luz.
+Gracias por cada momento que compartes conmigo.
+
+Eres una de las razones por las que la vida se siente mágica.
+Eres inspiración, alegría, paz… destino.
+
+Si el universo me diera mil caminos,
+te elegiría a ti en todos ellos.
+
+Con cariño, con admiración
+y con todo mi corazón:
+
+✨ Siempre tú. ✨
+  </div>
+
+  <button id="volver" onclick="window.history.back()">Volver 💞</button>
+</div>
+
+</body>
+</html>

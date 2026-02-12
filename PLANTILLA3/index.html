@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Georgia', serif;
+  background:linear-gradient(to bottom,#1a0b14,#3a1024);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ESTRELLAS */
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation:moveStars 60s linear infinite;
+  z-index:-2;
+}
+
+@keyframes moveStars{
+  from{background-position:0 0;}
+  to{background-position:1000px 1000px;}
+}
+
+/* SECCIONES */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+  text-align:center;
+  flex-direction:column;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h1,h2{
+  font-family:'Dancing Script', cursive;
+  font-size:3em;
+}
+
+img{
+  width:300px;
+  height:300px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,0,120,0.6);
+  margin:20px 0;
+}
+
+/* LATIDO */
+.heartbeat{
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* BOTÓN */
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:#ff2f6d;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,120,0.6);
+}
+
+/* CONTADOR */
+#contador{
+  margin-top:20px;
+  font-size:1.3em;
+}
+
+/* PÉTALOS */
+.petal{
+  position:fixed;
+  top:-10vh;
+  width:15px;
+  height:20px;
+  background:radial-gradient(circle at 30% 30%, #ff8fb1, #ff2f6d);
+  border-radius:50%;
+  opacity:0.8;
+  animation:fall linear infinite;
+  z-index:-1;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* OVERLAY INICIAL */
+#start-screen{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+}
+
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  margin:10px;
+}
+
+/* BOTÓN MÚSICA */
+#music-toggle{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  border-radius:50%;
+  padding:15px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- AUDIO -->
+<audio id="bg-music" loop>
+  <source src="../musica/mitesoro.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PANTALLA INICIAL -->
+<div id="start-screen">
+  <h2>💖 Antes de comenzar 💖</h2>
+  <input type="text" id="nombre" placeholder="Escribe tu nombre">
+  <button onclick="iniciar()">Entrar</button>
+</div>
+
+<button id="music-toggle">⏸</button>
+
+<section>
+  <h1 class="heartbeat">Para <span id="nombreMostrar"></span> ❤️</h1>
+</section>
+
+<section>
+  <p>Desde el primer día supe que eras diferente…</p>
+</section>
+
+<section>
+  <img src="../img/1.jpeg">
+</section>
+
+<section>
+  <p>No importa lo que pase, siempre te elegiría.</p>
+</section>
+
+<section>
+  <h2>Tiempo juntos 💕</h2>
+  <div id="contador"></div>
+</section>
+
+<script>
+
+/* INICIO */
+function iniciar(){
+  const nombre = document.getElementById("nombre").value;
+  if(nombre.trim() === "") return;
+  document.getElementById("nombreMostrar").innerText = nombre;
+  document.getElementById("start-screen").style.display="none";
+  document.getElementById("bg-music").play();
+  document.getElementById("music-toggle").style.display="block";
+}
+
+/* BOTÓN MÚSICA */
+const music = document.getElementById("bg-music");
+const toggle = document.getElementById("music-toggle");
+
+toggle.addEventListener("click",()=>{
+  if(music.paused){
+    music.play();
+    toggle.innerHTML="⏸";
+  }else{
+    music.pause();
+    toggle.innerHTML="▶";
+  }
+});
+
+/* SCROLL ANIMACIÓN */
+const sections=document.querySelectorAll("section");
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add("show");
+  });
+});
+sections.forEach(sec=>observer.observe(sec));
+
+/* PÉTALOS */
+setInterval(()=>{
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(Math.random()*3+5)+"s";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),8000);
+},300);
+
+/* CONTADOR */
+const fechaInicio=new Date("2023-02-14");
+function actualizarContador(){
+  const ahora=new Date();
+  const diff=ahora-fechaInicio;
+  const dias=Math.floor(diff/(1000*60*60*24));
+  document.getElementById("contador").innerText=
+    dias+" días juntos ❤️";
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+</script>
+
+</body>
+</html>

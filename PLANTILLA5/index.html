@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Para Mi Persona Favorita 💖</title>
+
+<style>
+/* ===================== ESTILO GLOBAL ===================== */
+body{
+  margin:0;
+  background:#0b0014;
+  font-family:'Poppins', sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Fondo animado galáctico */
+.bg{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, #ff7ad1 0%, #5b0060 40%, #0b0014 100%);
+  animation:glow 8s ease-in-out infinite alternate;
+  z-index:-10;
+}
+@keyframes glow{
+  0%{filter:brightness(1);} 
+  100%{filter:brightness(1.4);} 
+}
+
+/* Partículas flotantes */
+.particle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:#ffb3f7;
+  border-radius:50%;
+  animation:floatParticle linear infinite;
+  opacity:0.8;
+}
+@keyframes floatParticle{
+  0% {transform:translateY(0);} 
+  100% {transform:translateY(-120vh);} 
+}
+
+/* ===================== TITULAR ÉPICO ===================== */
+#title{
+  text-align:center;
+  font-size:3rem;
+  margin-top:60px;
+  font-weight:700;
+  background: linear-gradient(90deg,#ff82d6,#ffffff,#ff8dd6);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation: glowTitle 3s infinite alternate;
+}
+@keyframes glowTitle{
+  from{filter:drop-shadow(0 0 15px #ff4bd8);} 
+  to{filter:drop-shadow(0 0 40px #ffffff);} 
+}
+
+/* ===================== CORAZÓN 3D LATIENDO ===================== */
+/* CORAZÓN LATIENDO REAL */
+.heart3d {
+  width: 180px;
+  height: 160px;
+  margin: 60px auto;
+  position: relative;
+  transform: scale(1);
+  animation: beat 1.2s infinite ease-in-out;
+}
+
+.heart3d::before,
+.heart3d::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 90px;
+  height: 140px;
+  background: #ff2f98;
+  border-radius: 90px 90px 0 0;
+}
+
+.heart3d::before {
+  left: 90px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart3d::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px #ff4bd8);
+  }
+  50% {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 35px #ff77e9);
+  }
+}
+
+/* ===================== FRASE TIPO NEÓN ===================== */
+#neon{
+  font-size:2rem;
+  text-align:center;
+  margin-top:10px;
+  color:#ff9df7;
+  text-shadow:0 0 10px #ff48db, 0 0 25px #ff48db, 0 0 40px #ff48db;
+  animation:flicker 3s infinite;
+}
+@keyframes flicker{
+  0%{opacity:1;} 
+  48%{opacity:0.6;} 
+  50%{opacity:1;} 
+  52%{opacity:0.3;} 
+  55%{opacity:1;} 
+  100%{opacity:0.8;} 
+}
+
+/* ===================== CUADRO TIPO CINE ===================== */
+.card{
+  width:80%;
+  max-width:600px;
+  background:rgba(255,255,255,0.05);
+  margin:40px auto;
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 0 40px rgba(255,0,170,0.4);
+  animation:fadeIn 1.5s ease forwards;
+  opacity:0;
+}
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateY(40px);} 
+  100%{opacity:1;transform:translateY(0);} 
+}
+
+/* ===================== BOTÓN PARA DESBLOQUEAR MENSAJE ===================== */
+#btnReveal{
+  padding:15px 28px;
+  border:none;
+  border-radius:15px;
+  font-size:1.2rem;
+  cursor:pointer;
+  background:#ff3dbf;
+  color:white;
+  box-shadow:0 0 15px #ff4bd8;
+  transition:0.2s;
+  display:block;
+  margin:0 auto;
+}
+#btnReveal:hover{
+  transform:scale(1.1);
+}
+#btnLetter{
+  padding:15px 28px;
+  border:none;
+  border-radius:15px;
+  font-size:1.3rem;
+  cursor:pointer;
+  background:#ff66e6;
+  color:white;
+  box-shadow:0 0 20px #ff7bf3;
+  transition:0.3s;
+  display:block;
+  margin:25px auto 0;
+  opacity:0;
+  transform:scale(0.8);
+  pointer-events:none;
+}
+
+#btnLetter.show{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+#btnLetter:hover{
+  transform:scale(1.12);
+}
+
+
+/* ===================== MENSAJE OCULTO ===================== */
+#secret{
+  font-size:2.2rem;
+  text-align:center;
+  opacity:0;
+  transform:scale(0.8);
+  transition:1.2s;
+  color:#ffbfff;
+  text-shadow:0 0 25px #ff4bd8;
+}
+#secret.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ===================== FUEGOS ARTIFICIALES ===================== */
+#fireworks{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+.fire{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#ff82f7;
+  border-radius:50%;
+  animation:explosion 1.4s ease-out;
+}
+@keyframes explosion{
+  0%{transform:scale(0);opacity:1;} 
+  100%{transform:scale(25);opacity:0;} 
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div id="fireworks"></div>
+
+<h1 id="title">✨ Para la persona más especial ✨</h1>
+
+<div class="heart3d"></div>
+
+
+<div id="neon">Mi mundo cambió el día que llegaste tú 💖</div>
+
+<div class="card">
+  <p style="font-size:1.3rem;line-height:1.6;">En cada universo, en cada realidad…
+  <br>Siempre te elegiría a ti.</p>
+  <button id="btnReveal">Desbloquear mensaje secreto 💞</button>
+</div>
+
+<div id="secret">✨ Tú eres mi destino ✨</div>
+<button id="btnLetter" class="hidden">Ir a la carta 💌</button>
+<script>
+/* Partículas galaxia */
+for(let i=0;i<60;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.top=100+Math.random()*50+"vh";
+  p.style.animationDuration=(4+Math.random()*6)+"s";
+  document.body.appendChild(p);
+}
+
+/* Fuegos artificiales */
+const fw=document.getElementById("fireworks");
+function boom(){
+  const f=document.createElement("div");
+  f.className="fire";
+  f.style.left=Math.random()*100+"%";
+  f.style.top=Math.random()*100+"%";
+  fw.appendChild(f);
+  setTimeout(()=>f.remove(),1500);
+}
+setInterval(boom,350);
+
+/* Mensaje secreto */
+document.getElementById("btnReveal").onclick=()=>{
+
+  // Mostrar mensaje secreto
+  const msg = document.getElementById("secret");
+  msg.classList.add("show");
+
+  // Mostrar botón "Ir a la carta"
+  const btnCarta = document.getElementById("btnLetter");
+  setTimeout(()=>{
+    btnCarta.classList.add("show");
+  }, 800); // pequeña animación después del mensaje
+};
+
+// Acción del botón de la carta
+document.getElementById("btnLetter").onclick=()=>{
+  window.location.href = "carta.html"; // <-- cambia el archivo si tu carta tiene otro nombre
+};
+
+</script>
+
+</body>
+</html>

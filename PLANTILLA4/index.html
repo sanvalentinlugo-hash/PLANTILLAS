@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de San Valentín</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+/* ====== ESTILO GENERAL ====== */
+body{
+  margin:0;
+  background:#ffd4e5;
+  font-family:'Montserrat', sans-serif;
+  overflow-x:hidden;
+  color:#5a0033;
+}
+
+/* ====== PANTALLA DE INICIO ====== */
+#start-screen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(120deg,#ff79b0,#ff9ecb,#ffd6ee);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+  text-align:center;
+}
+
+#start-screen h1{
+  font-size:2.5em;
+  color:white;
+}
+
+#start-btn{
+  margin-top:20px;
+  background:white;
+  border:none;
+  padding:15px 30px;
+  border-radius:30px;
+  font-size:1.2em;
+  color:#ff0055;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  transition:0.3s;
+}
+
+#start-btn:hover{
+  transform:scale(1.1);
+}
+
+/* ====== SECCIONES ====== */
+section{
+  min-height:100vh;
+  padding:70px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+/* ====== FONDO ====== */
+.bg{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(120deg,#ff89b5,#ffa8cd,#ffd2e8);
+  z-index:-10;
+}
+
+/* ====== CORAZONES FLOTANDO ====== */
+.heart{
+  position:fixed;
+  top:-20px;
+  color:#ff0055;
+  font-size:22px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) translateX(0);opacity:1;}
+  100%{transform:translateY(110vh) translateX(40px);opacity:0;}
+}
+
+/* ====== TARJETAS ====== */
+.card{
+  background:white;
+  padding:30px;
+  max-width:500px;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  animation:fadeIn 1.5s ease forwards;
+  opacity:0;
+}
+
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateY(30px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+
+/* ====== CORAZÓN LATIENTE ====== */
+.big-heart{
+  font-size:120px;
+  color:#ff0055;
+  animation:latido 1.3s infinite ease-in-out;
+}
+
+@keyframes latido{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+
+/* ====== MÁQUINA DE ESCRIBIR ====== */
+.typewriter{
+  width:90%;
+  max-width:500px;
+  font-size:1.2em;
+  margin-top:20px;
+  border-right:3px solid #ff0055;
+  white-space:nowrap;
+  overflow:hidden;
+  animation:typing 4s steps(40), blink 0.7s infinite step-end alternate;
+}
+
+@keyframes typing{
+  from{width:0;}
+  to{width:100%;}
+}
+
+@keyframes blink{
+  50%{border-color:transparent;}
+}
+
+/* ====== IMÁGENES ====== */
+.foto{
+  width:260px;
+  height:260px;
+  border-radius:20px;
+  border:4px solid #ff2f6d;
+  object-fit:cover;
+  margin-top:15px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* ====== BOTÓN MÚSICA ====== */
+#music-toggle{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:#ff0055;
+  border:none;
+  border-radius:50%;
+  padding:15px 18px;
+  font-size:20px;
+  color:white;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  z-index:50;
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="start-screen">
+  <h1>¿List@ para tu sorpresa? 💖</h1>
+  <button id="start-btn">Comenzar 💕</button>
+</div>
+
+<div class="bg"></div>
+
+<!-- ====== AUDIO ====== -->
+<audio id="bg-music" loop>
+  <source src="../musica/mitesoro.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-toggle">⏸</button>
+
+<!-- ====== SECCIÓN 1: INTRO ====== -->
+<section>
+  <div class="card">
+    <div class="big-heart">❤️</div>
+    <h1>Para Mi Amor</h1>
+    <p class="typewriter">Quise hacerte algo especial...algo solo para ti💕</p>
+  </div>
+</section>
+
+<!-- ====== SECCIÓN 2 ====== -->
+<section>
+  <div class="card">
+    <img src="../img/1.jpeg" class="foto">
+    <h2>Eres mi lugar favorito</h2>
+    <p>Desde que llegaste, mi vida tiene más color.</p>
+  </div>
+</section>
+
+<!-- ====== SECCIÓN 3 ====== -->
+<section>
+  <div class="card">
+    <img src="../img/2.jpeg" class="foto">
+    <h2>Tu sonrisa...</h2>
+    <p>Es el motivo por el que mis días son más bonitos.</p>
+  </div>
+</section>
+
+<!-- ====== SECCIÓN 4 ====== -->
+<section>
+  <div class="card">
+    <img src="../img/3.jpeg" class="foto">
+    <h2>Contigo siempre</h2>
+    <p>No importa a dónde vayamos, mientras sea de tu mano ❤️</p>
+  </div>
+</section>
+
+<!-- ====== SECCIÓN FINAL ====== -->
+<section>
+  <div class="card">
+    <h1>Te Amo 💘</h1>
+    <p>Gracias por existir en mi vida.</p>
+  </div>
+</section>
+
+<script>
+
+/* ====== INICIO ====== */
+const startScreen=document.getElementById("start-screen");
+const startBtn=document.getElementById("start-btn");
+
+const music=document.getElementById("bg-music");
+const toggle=document.getElementById("music-toggle");
+
+startBtn.addEventListener("click", ()=>{
+  music.play();
+  startScreen.style.opacity="0";
+  setTimeout(()=> startScreen.style.display="none", 600);
+  toggle.style.display="block";
+});
+
+/* ====== BOTÓN FLOTANTE ====== */
+toggle.addEventListener("click",()=>{
+  if(music.paused){
+    music.play();
+    toggle.innerHTML="⏸";
+  }else{
+    music.pause();
+    toggle.innerHTML="▶";
+  }
+});
+
+/* ====== CORAZONES FLOTANTES ====== */
+function crearCorazon(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML = ["❤️","💗","💖","💕"][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*15+15)+"px";
+  h.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>

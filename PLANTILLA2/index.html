@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(to bottom, #2b0f1f, #4b1b2f);
+  color:white;
+  overflow-x:hidden;
+}
+
+section {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:40px;
+}
+
+.text-left, .text-right {
+  width:40%;
+  font-size:1.6em;
+  line-height:1.7;
+}
+
+.text-left { text-align:left; }
+.text-right { text-align:right; }
+
+.image-center img {
+  width:320px;
+  height:320px;
+  object-fit:cover;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,0,120,0.7);
+}
+
+.fade {
+  opacity:0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+.fade.show {
+  opacity:1;
+  transform: translateY(0);
+}
+
+.final {
+  flex-direction:column;
+  text-align:center;
+}
+
+button {
+  padding:18px 40px;
+  border:none;
+  border-radius:40px;
+  background:#ff2f6d;
+  color:white;
+  font-size:1.3em;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,120,0.6);
+}
+
+button:hover {
+  background:#ff5f8f;
+}
+
+/* ELEMENTOS FLOTANTES */
+.float {
+  position:fixed;
+  top:-10vh;
+  animation: fall linear infinite;
+  pointer-events:none;
+  z-index:999;
+}
+
+@keyframes fall {
+  from {transform:translateY(-10vh);}
+  to {transform:translateY(110vh);}
+}
+/* OVERLAY INICIAL */
+#music-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(8px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  text-align:center;
+}
+
+.music-box{
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,0,120,0.6);
+}
+
+.music-box h2{
+  margin-bottom:15px;
+}
+
+.music-box button{
+  margin-top:20px;
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:#ff2f6d;
+  color:white;
+  font-size:1.1em;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,0,120,0.8);
+  transition:0.3s;
+}
+
+.music-box button:hover{
+  background:#ff5f8f;
+  transform:scale(1.1);
+}
+
+/* BOTÓN FLOTANTE */
+#music-toggle{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:15px 18px;
+  border:none;
+  border-radius:50%;
+  background:#ff2f6d;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,120,0.8);
+  display:none;
+  z-index:1000;
+}
+
+#music-toggle:hover{
+  background:#ff5f8f;
+}
+
+</style>
+</head>
+
+<body>
+<audio id="bg-music" loop>
+  <source src="../musica/porsiempremiamor.mp3" type="audio/mpeg">
+</audio>
+
+<div id="music-overlay">
+  <div class="music-box">
+    <h2>💖 Una experiencia especial 💖</h2>
+    <p>Activa la música para comenzar</p>
+    <button id="play-music">Reproducir Música 🎵</button>
+  </div>
+</div>
+
+<button id="music-toggle">⏸</button>
+
+<section class="fade">
+  <div class="text-left">
+    Desde el primer día que llegaste a mi vida  
+    todo empezó a tener sentido…
+  </div>
+</section>
+
+<section class="fade">
+  <div class="text-right">
+    Contigo aprendí que el amor no es perfecto,  
+    pero sí verdadero,  
+    fuerte y real.
+  </div>
+</section>
+
+<section class="fade">
+  <div class="image-center">
+    <img src="../img/1.jpeg">
+  </div>
+</section>
+
+<section class="fade">
+  <div class="text-left">
+    Hemos vivido risas, retos y momentos difíciles,  
+    pero nunca dejé de elegirte.
+  </div>
+</section>
+
+<section class="fade">
+  <div class="text-right">
+    Y si tuviera que volver a empezar,  
+    volvería a encontrarte  
+    sin dudarlo.
+  </div>
+</section>
+
+<section class="fade final">
+  <h1>💖 Sorpresa 💖</h1>
+  <p>Haz clic aquí</p>
+  <button onclick="sorpresa()">Descúbrelo</button>
+  <h2 id="mensaje"></h2>
+</section>
+
+<script>
+/* ANIMACIÓN DE TEXTO */
+const faders = document.querySelectorAll(".fade");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+faders.forEach(fade => observer.observe(fade));
+
+/* ELEMENTOS ROMÁNTICOS */
+const elementos = ["❤️","🌹","🌸","🍫","🧸","💖","💝"];
+
+/* CREACIÓN CONTINUA */
+setInterval(crearElemento, 400);
+
+function crearElemento() {
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerHTML = elementos[Math.floor(Math.random()*elementos.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = Math.random()*25 + 20 + "px";
+  el.style.animationDuration = (Math.random()*3 + 5) + "s";
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 9000);
+}
+
+/* SORPRESA */
+function sorpresa() {
+  document.getElementById("mensaje").innerHTML =
+    "No te hice esta página solo por San Valentín…<br>La hice porque eres el amor de mi vida. 💘";
+
+  /* MÁS ELEMENTOS */
+  setInterval(crearElemento, 150);
+}
+/* CONTROL DE MÚSICA */
+const music = document.getElementById("bg-music");
+const overlay = document.getElementById("music-overlay");
+const playBtn = document.getElementById("play-music");
+const toggleBtn = document.getElementById("music-toggle");
+
+playBtn.addEventListener("click", () => {
+  music.play();
+  overlay.style.display = "none";
+  toggleBtn.style.display = "block";
+});
+
+/* Botón flotante play / pause */
+toggleBtn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    toggleBtn.innerHTML = "⏸";
+  } else {
+    music.pause();
+    toggleBtn.innerHTML = "▶";
+  }
+});
+
+</script>
+
+</body>
+</html>
